@@ -1,0 +1,19 @@
+{
+  "name": "turbo-circuit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TURBO CIRCUIT - top-down arcade racer (TypeScript + Phaser 3)",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "bundle": "bun build src/main.ts --outfile dist/race.bundle.js --minify --target browser",
+    "build:html": "node build-html.mjs",
+    "build": "bun run typecheck && bun run bundle && bun run build:html"
+  },
+  "dependencies": {
+    "phaser": "3.90.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}

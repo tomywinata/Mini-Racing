@@ -1,75 +1,76 @@
 # TURBO CIRCUIT — Top-Down Arcade Racer
 
-Game balapan arcade tampak-atas (top-down racer) bergaya kartun, dibuat dengan **TypeScript + Phaser 3.90**.
-Seluruh sirkuit tampil di satu layar: 4 mobil balapan (kuning untuk pemain + 3 rival AI),
-penghitung lap per mobil, timer balapan, garis start kotak-kotak, rintangan barrel api,
-dan crate turbo boost — meniru gaya gameplay video referensi `stock1.mp4`.
+A cartoon-style top-down arcade racer built with **TypeScript + Phaser 3.90**.
+The whole circuit fits on one screen: 4 race cars (yellow player + 3 AI rivals),
+per-car lap counters, a race timer, a checkered start line, flaming barrel hazards,
+and turbo boost crates — modeled on the reference gameplay video.
 
-Aset: **sprite mobil** diambil dari `stock2.jpg` (4 mobil + api exhaust, latar dihapus),
-**sirkuit** dari `stock3.jpg` — dibersihkan otomatis (pohon, motor, bangunan, kolam,
-barrier, mobil parkir, dan watermark dihapus) sehingga tersisa lintasan + kerb + garis
-lajur + garis start saja di atas rumput. Garis tengah lintasan diekstrak dari mask jalan
-(distance-transform ridge follower) menjadi 240 waypoint untuk AI dan penghitung lap.
+**Assets:** the **car sprites** come from the source image `stock2.jpg` (4 cars + exhaust
+flame, background removed) and the **circuit** from `stock3.jpg` — auto-cleaned (trees,
+motorcycle, buildings, pond, barriers, parked cars, and watermark removed) so only the
+track + kerbs + lane markings + start line remain on the grass. The track centerline was
+extracted from the road mask (distance-transform ridge follower) into 240 waypoints used
+by the AI and the lap counter.
 
-## Cara main
+## How to play
 
-**Online:** buka **https://tomywinata.github.io/Mini-Racing/** (GitHub Pages, entry point `index.html`).
+**Online:** open **https://tomywinata.github.io/Mini-Racing/** (GitHub Pages, entry point `index.html`).
 
-**Offline:** buka **`turbo-circuit.html`** di root repo pada browser apa pun — file tunggal,
-seluruh game + Phaser + aset sudah tertanam, tanpa internet, tanpa server.
+**Offline:** open **`turbo-circuit.html`** from the repo root in any browser — a single
+file with the whole game + Phaser + assets embedded, no internet, no server required.
 
-| Aksi | Kontrol |
+| Action | Control |
 | --- | --- |
-| Kemudi | **Drag** (mouse/sentuh) — geser kiri/kanan, atau tombol panah / A-D |
-| Gas | Otomatis |
-| Rem | Panah bawah / S |
-| Balapan | 3 lap melawan 3 rival |
-| Crate biru | Turbo boost 2,6 detik (api exhaust menyala) |
-| Barrel api | Spin out — hindari! |
-| Jeda | **ESC** / **P**, atau tombol ❚❚ di kanan atas (Resume / Restart / Exit to Title) |
+| Steering | **Drag** (mouse/touch) left and right, or arrow keys / A-D |
+| Throttle | Automatic |
+| Brake | Down arrow / S |
+| Race | 3 laps against 3 rivals |
+| Blue crate | 2.6 s turbo boost (the exhaust flame ignites) |
+| Flaming barrel | Spin out — avoid! |
+| Pause | **ESC** / **P**, or the ❚❚ button top-right (Resume / Restart / Exit to Title) |
 
-## Fitur
+## Features
 
-- Fisika arcade: akselerasi otomatis, grip per permukaan (aspal penuh, kerb 80%, rumput 42%), scrub kecepatan saat menikung tajam
-- 3 rival AI mengikuti garis tengah lintasan dengan kecepatan adaptif tikungan + offset lajur masing-masing
-- Penghitung lap anti-cheat (progres waypoint berurutan; memotong lewat rumput tidak dihitung)
-- Klasemen langsung (1ST–4TH), kotak lap per pembalap ala referensi, timer balapan
-- 3 barrel api yang berpindah posisi setiap ±12 detik (spin out + ledakan + screen shake)
-- Crate boost dengan respawn, partikel asap off-road, jejak ban saat menikung keras
-- Tabrakan antar-mobil dengan pantulan: tiap mobil dimodelkan dua lingkaran (depan/belakang) — impuls knockback, hidung mobil menyerah menjauhi kontak, percikan + suara *thud* + screen shake saat pemain terlibat
-- Menu pause (ESC / P / tombol ❚❚) dengan Resume, Restart, dan Exit to Title
-- Best lap tersimpan di localStorage (dengan fallback aman bila storage diblokir)
-- SFX & suara mesin disintesis WebAudio (pitch mengikuti kecepatan), mute tersimpan di localStorage
-- Responsive (Phaser FIT) untuk ponsel & desktop
+- Arcade physics: automatic acceleration, per-surface grip (full asphalt, 80% kerb, 42% grass), speed scrub in tight corners
+- 3 AI rivals follow the track centerline with corner-adaptive speed and individual lane offsets
+- Anti-cheat lap counter (sequential waypoint progress; cutting across the grass doesn't count)
+- Live standings (1ST–4TH), per-racer lap boxes like the reference, race timer
+- 3 flaming barrels that relocate every ~12 s (spin out + explosion + screen shake)
+- Boost crate with respawn, off-road smoke particles, tire marks while cornering hard
+- Car-to-car collisions with bounce: every car is modeled as two circles (front/rear) — knockback impulse, the nose yields away from the contact, sparks + a thud sound + screen shake when the player is involved
+- Pause menu (ESC / P / ❚❚ button) with Resume, Restart, and Exit to Title
+- Best lap saved to localStorage (with a safe fallback if storage is blocked)
+- Engine sound & SFX synthesized with WebAudio (pitch follows speed), mute persisted in localStorage
+- Responsive (Phaser FIT) for phones and desktops
 
-## Struktur source
+## Source layout
 
 ```
-├── turbo-circuit.html  — hasil build, file tunggal siap main
+├── turbo-circuit.html  — built single-file game, ready to play
 ├── src/
-│   ├── main.ts         — entry point, config Phaser (590×1180, FIT)
-│   ├── race.ts         — scene balapan: fisika, AI, lap, hazard, crate, HUD, hasil
-│   ├── title.ts        — layar judul
-│   ├── textures.ts     — loader aset + tekstur prosedural (wheel, crate, barrel, partikel)
-│   ├── assets.ts       — aset base64 + data waypoint (AUTO-GENERATED)
-│   ├── font.ts         — bitmap font 5×7 → canvas texture (PixelLabel)
-│   ├── storage.ts      — localStorage helper (aman bila storage diblokir)
-│   └── audio.ts        — mesin & SFX WebAudio
+│   ├── main.ts         — entry point, Phaser config (590×1180, FIT)
+│   ├── race.ts         — race scene: physics, AI, laps, hazards, crate, HUD, results
+│   ├── title.ts        — title screen
+│   ├── textures.ts     — asset loader + procedural textures (wheel, crate, barrel, particles)
+│   ├── assets.ts       — base64 assets + waypoint data (AUTO-GENERATED)
+│   ├── font.ts         — 5×7 bitmap font → canvas texture (PixelLabel)
+│   ├── storage.ts      — localStorage helper (safe when storage is blocked)
+│   └── audio.ts        — WebAudio engine & SFX
 ├── package.json        — deps: phaser 3.90; dev: typescript
 ├── tsconfig.json       — strict mode
-├── build-html.mjs      — menanam bundle JS ke satu file HTML
-└── gen_assets_ts.py    — (opsional) regenerasi assets.ts dari PNG aset
+├── build-html.mjs      — embeds the JS bundle into a single HTML file
+└── gen_assets_ts.py    — (optional) regenerate assets.ts from raw PNG assets
 ```
 
-## Build dari source
+## Build from source
 
-Butuh [Bun](https://bun.sh):
+Requires [Bun](https://bun.sh):
 
 ```bash
-bun install          # pasang phaser + typescript
+bun install          # install phaser + typescript
 bun run build        # = typecheck (tsc --noEmit) + bundle (bun build --format iife) + build:html
 ```
 
-Hasil: `turbo-circuit.html` di root (arahkan output lain lewat env var `SG_OUT`).
-`assets.ts` sudah disertakan (tergenerasi); untuk membuat ulang dari PNG mentah:
+Output: `turbo-circuit.html` at the root (send other outputs elsewhere via the `SG_OUT` env var).
+`assets.ts` is included (already generated); to rebuild it from the raw PNGs run
 `python3 gen_assets_ts.py`.

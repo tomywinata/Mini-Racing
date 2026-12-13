@@ -5,13 +5,6 @@ The whole circuit fits on one screen: 4 race cars (yellow player + 3 AI rivals),
 per-car lap counters, a race timer, a checkered start line, flaming barrel hazards,
 and turbo boost crates — modeled on the reference gameplay video.
 
-**Assets:** the **car sprites** come from the source image `stock2.jpg` (4 cars + exhaust
-flame, background removed) and the **circuit** from `stock3.jpg` — auto-cleaned (trees,
-motorcycle, buildings, pond, barriers, parked cars, and watermark removed) so only the
-track + kerbs + lane markings + start line remain on the grass. The track centerline was
-extracted from the road mask (distance-transform ridge follower) into 240 waypoints used
-by the AI and the lap counter.
-
 ## How to play
 
 **Online:** open **https://tomywinata.github.io/Mini-Racing/** (GitHub Pages, entry point `index.html`).
